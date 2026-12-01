@@ -35,59 +35,6 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
             'email_verified_at' => now(),
         ])->save();
-
-
-
-        Payment::create([
-            'title' => 'Наличными'
-        ]);
-        Payment::create([
-            'title' => 'Банковской картой'
-        ]);
-        Payment::create([
-            'title' => 'Безналичным расчетом/онлайн'
-        ]);
-
-
-
-        Specialization::create([
-            'title' => 'Терапевт'
-        ]);
-        Specialization::create([
-            'title' => 'Стоматолог'
-        ]);
-        Specialization::create([
-            'title' => 'Дерматолог'
-        ]);
-        Specialization::create([
-            'title' => 'Невролог'
-        ]);
         
-        
-        
-        Doctor::create([
-            'name' => 'Иван Петров'
-        ]);
-        Doctor::create([
-            'name' => 'Петр Иванов'
-        ]);
-        Doctor::create([
-            'name' => 'Василий Козлов'
-        ]);
-        
-        
-        
-        Status::create([
-            'title' => 'Новый'
-        ]);
-        Status::create([
-            'title' => 'Подтверждена'
-        ]);
-        Status::create([
-            'title' => 'Приём состоялся'
-        ]);
-        Status::create([
-            'title' => 'Отменена'
-        ]);
     }
 }

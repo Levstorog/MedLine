@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 #[Fillable(['title'])]
 class Status extends Model
 {
-    public const NEW = 'новая';
+    public const NEW = 'Новая';
  
-    public const TITLES = ['новая', 'подтверждена', 'приём состоялся', 'отменена'];
+    public const TITLES = ['Новая', 'Подтверждена', 'Приём состоялся', 'Отменена'];
  
     public function orders(): HasMany
     {
