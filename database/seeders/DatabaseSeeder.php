@@ -24,7 +24,6 @@ class DatabaseSeeder extends Seeder
             Status::firstOrCreate(['title' => $title]);
         }
     
-        // role не входит в $fillable (защита от mass assignment), поэтому forceFill
         User::firstOrNew(['login' => 'administrator'])->forceFill([
             'lastname' => 'Администратор',
             'firstname' => 'MedLine',
@@ -36,5 +35,22 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
         ])->save();
         
+
+        Doctor::create([
+            'name' => 'Смирнова Анна Сергеевна', 
+            'specialization' => 'Терапевт'
+        ]);
+        Doctor::create([
+            'name' => 'Кузнецов Дмитрий Олегович',
+            'specialization' => 'Стоматолог'
+        ]);
+        Doctor::create([
+            'name' => 'Попова Елена Викторовна',
+            'specialization' => 'Дерматолог'
+        ]);
+        Doctor::create([
+            'name' => 'Соколов Михаил Андреевич',
+            'specialization' => 'Невролог'
+        ]);
     }
 }

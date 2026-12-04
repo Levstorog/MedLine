@@ -4,15 +4,29 @@ use App\Models\Order;
 use App\Models\Status;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 new #[Title('Все записи')] class extends Component {
+    use WithPagination;
+
+    public string $statusFilter = '';
+
+    public function updatedStatusFilter(): void
+    {
+        $this->resetPage();
+    }
+
     public function with(): array
     {
         return [
-            'orders' => Order::with(['user', 'status'])->latest()->get(),
+            'orders' => Order::with(['user', 'status'])
+                ->when($this->statusFilter, fn ($q) => $q->where('status_id', $this->statusFilter))
+                ->latest()
+                ->paginate(10),
             'statuses' => Status::orderBy('id')->get(),
         ];
     }
+
 
     public function updateStatus(int $orderId, int $statusId): void
     {
@@ -29,6 +43,16 @@ new #[Title('Все записи')] class extends Component {
 
 <section class="mx-auto w-full max-w-5xl">
     <flux:heading size="xl" level="1" class="mb-6">Все записи на приём</flux:heading>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <flux:heading size="xl" level="1">Все записи на приём</flux:heading>
+
+        <flux:select wire:model.live="statusFilter" class="w-56" aria-label="Фильтр по статусу">
+            <flux:select.option value="">Все статусы</flux:select.option>
+            @foreach ($statuses as $status)
+                <flux:select.option :value="$status->id">{{ $status->title }}</flux:select.option>
+            @endforeach
+        </flux:select>
+    </div>
 
     <div class="grid gap-4">
         @forelse ($orders as $order)
@@ -55,4 +79,8 @@ new #[Title('Все записи')] class extends Component {
             <flux:text>Записей пока нет.</flux:text>
         @endforelse
     </div>
+    <div class="mt-6">
+        {{ $orders->links() }}
+    </div>
+
 </section>
